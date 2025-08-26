@@ -1,0 +1,25 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: buscador
+          uri: lb://buscador
+          predicates:
+            - Path=/api/productos/**
+        - id: operador
+          uri: lb://operador
+          predicates:
+            - Path=/api/operaciones/**
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka

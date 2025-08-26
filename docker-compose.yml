@@ -1,0 +1,49 @@
+
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "8085:8085"
+    depends_on:
+      - eureka-server
+    networks:
+      - micro_net
+
+  eureka-server:
+    build: ./eureka-server
+    ports:
+      - "8761:8080"
+    networks:
+      - micro_net
+
+  buscador:
+    build: ./buscador
+    ports:
+      - "8083:8083"
+    depends_on:
+      - eureka-server
+      - elasticsearch
+    networks:
+      - micro_net
+
+  operador:
+    build: ./operador
+    ports:
+      - "8082:8082"
+    depends_on:
+      - eureka-server
+    networks:
+      - micro_net
+
+  elasticsearch:
+    image: elasticsearch:8.11.0
+    environment:
+      - discovery.type=single-node
+    ports:
+      - "9200:9200"
+    networks:
+      - micro_net
+
+networks:
+  micro_net:
+    driver: bridge
